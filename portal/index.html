@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>BC_Cloud | Brand Caliphate Client Portal</title>
+  <link rel="icon" href="/mark.png" type="image/png">
+  <script type="module" src="/src/portal.ts"></script>
+</head>
+<body class="portal-body">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap portal-header">
+      <a class="wordmark" href="/portal/" aria-label="BC_Cloud client portal"><span class="brand-mark" aria-hidden="true">BC<span>.</span></span><span class="cloud-wordmark">BC_Cloud</span></a>
+      <div class="header-actions"><a class="text-link" href="/">Back to the studio <span aria-hidden="true">↗</span></a><button id="sign-out" type="button" class="button button-outline" hidden>Sign out</button></div>
+    </div>
+  </header>
+  <main class="wrap portal-main" id="main">
+    <p id="boot-note" role="status">Opening BC_Cloud…</p>
+    <section class="auth-layout" id="auth" aria-labelledby="auth-title" hidden>
+      <div class="auth-intro">
+        <p class="eyebrow"><span class="accent-dot" aria-hidden="true"></span> BRAND CALIPHATE</p>
+        <h1>Your project.<br>One place<span class="brand-period">.</span></h1>
+        <p>Send a brief, follow the work and collect your final files in BC_Cloud.</p>
+      </div>
+      <div class="panel auth-panel">
+        <h2 id="auth-title">Sign in</h2>
+        <p id="auth-description">Use the email address for your BC_Cloud account.</p>
+        <form id="auth-form">
+          <label id="auth-name-label" hidden>Full name<input name="name" type="text" maxlength="100" autocomplete="name" disabled></label>
+          <label id="auth-email-label">Email address<input name="email" type="email" maxlength="254" autocomplete="email" required></label>
+          <label id="auth-password-label">Password<input name="password" type="password" maxlength="128" autocomplete="current-password" required></label>
+          <button type="submit" class="button button-dark" id="auth-submit">Sign in</button>
+        </form>
+        <p class="feedback" id="auth-note" role="status" aria-live="polite" hidden></p>
+        <div class="auth-links">
+          <button type="button" class="link-button" data-auth-mode="login" hidden>Back to sign in</button>
+          <button type="button" class="link-button" data-auth-mode="signup">Create an account</button>
+          <button type="button" class="link-button" data-auth-mode="recovery">Forgot password?</button>
+        </div>
+      </div>
+    </section>
+    <section id="workspace" aria-labelledby="workspace-title" hidden>
+      <div class="workspace-heading">
+        <div><p class="eyebrow"><span class="accent-dot" aria-hidden="true"></span><span id="workspace-role">Client workspace</span></p><h1 id="workspace-title">My projects<span class="brand-period">.</span></h1><p id="workspace-name"></p></div>
+        <button type="button" class="button button-dark" id="request-project">Request a project <span aria-hidden="true">↗</span></button>
+      </div>
+      <p id="workspace-note" class="feedback" role="status" aria-live="polite" hidden></p>
+      <nav id="workspace-nav" class="workspace-nav" aria-label="Workspace" hidden>
+        <button type="button" class="link-button" data-view="projects" aria-current="page">Projects</button>
+        <button type="button" class="link-button" data-view="clients">Clients</button>
+      </nav>
+      <div id="workspace-content"></div>
+    </section>
+  </main>
+  <footer class="wrap portal-footer"><span>BC_Cloud by BRAND CALIPHATE</span><span>A DOER.</span></footer>
+
+  <template id="project-template">
+    <div class="panel">
+      <h2>Project brief</h2>
+      <form class="stack-form">
+        <label data-client-label hidden>Client<select name="clientId" disabled></select></label>
+        <label>Project name<input name="title" minlength="3" maxlength="100" required></label>
+        <label>Service<select name="service" required></select></label>
+        <label>Tell us about the project<textarea name="brief" minlength="20" maxlength="4000" rows="5" required placeholder="Share your goals, deliverables and timing."></textarea></label>
+        <button class="button button-dark" type="submit">Submit brief</button>
+        <p class="feedback" data-form-feedback role="status" hidden></p>
+      </form>
+    </div>
+  </template>
+  <template id="admin-tools-template">
+    <div class="project-tools">
+      <section class="panel">
+        <h3>Post a progress update</h3>
+        <form class="stack-form" data-form="update">
+          <label>Project status<select name="stage" required></select></label>
+          <label>Update for the client<textarea name="message" minlength="3" maxlength="1800" rows="3" required></textarea></label>
+          <button class="button button-dark" type="submit">Post update</button>
+          <p class="feedback" data-form-feedback role="status" hidden></p>
+        </form>
+      </section>
+      <section class="panel">
+        <h3>Deliver a file</h3>
+        <form class="stack-form" data-form="delivery">
+          <label>Project file<input name="delivery" type="file" required></label>
+          <p class="field-help">Up to 4 MB per file. ZIP, PDF, artwork, images and MP4.</p>
+          <button class="button button-dark" type="submit">Upload delivery</button>
+          <p class="feedback" data-form-feedback role="status" hidden></p>
+        </form>
+      </section>
+      <section class="panel">
+        <h3>Issue an invoice</h3>
+        <form class="stack-form" data-form="invoice">
+          <label>Description<input name="label" minlength="3" maxlength="140" required></label>
+          <label>Amount (NGN)<input name="amount" type="number" inputmode="decimal" min="1" max="21474836.47" step="0.01" required></label>
+          <button class="button button-dark" type="submit">Issue invoice</button>
+          <p class="feedback" data-form-feedback role="status" hidden></p>
+        </form>
+      </section>
+    </div>
+  </template>
+  <template id="client-template">
+    <div class="panel">
+      <h2 data-client-name></h2>
+      <p data-client-email></p>
+      <form class="stack-form">
+        <label>Company<input name="company" maxlength="120"></label>
+        <label>Workspace access<select name="access"><option value="active">Active</option><option value="paused">Paused</option></select></label>
+        <button class="button button-dark" type="submit">Save client</button>
+        <p class="feedback" data-form-feedback role="status" hidden></p>
+      </form>
+    </div>
+  </template>
+</body>
+</html>

@@ -1,0 +1,27 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+command = "npm run build"
+publish = "dist"
+
+[dev]
+command = "npm run dev -- --host 127.0.0.1 --port 5173 --strictPort"
+targetPort = 5173
+
+[functions]
+node_bundler = "esbuild"
+
+[[headers]]
+for = "/*"
+[headers.values]
+X-Content-Type-Options = "nosniff"
+Referrer-Policy = "strict-origin-when-cross-origin"
+X-Frame-Options = "DENY"
+Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+for = "/portal/*"
+[headers.values]
+Cache-Control = "private, no-store"
+X-Robots-Tag = "noindex"
+Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'"
